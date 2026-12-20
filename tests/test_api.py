@@ -332,8 +332,9 @@ def test_static():
             if needle:
                 check_true(f"{path} 내용", needle in meta["raw"].decode("utf-8"))
 
-        st, _, _ = req(s.base, "GET", "/t/ZZZ")
+        st, meta, _ = req(s.base, "GET", "/t/ZZZ")
         check("없는 유형 404", st, 404)
+        check_true("404.html 내용", "페이지를 찾을 수 없어요" in meta["raw"].decode("utf-8") and "noindex" in meta["raw"].decode("utf-8"))
         st, _, _ = req(s.base, "GET", "/nope.html")
         check("없는 파일 404", st, 404)
         st, _, _ = req(s.base, "GET", "/../schema.sql")
