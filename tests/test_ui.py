@@ -433,7 +433,7 @@ def main():
             check_true("장애 시 히어로 기본 통계", "4,280" in fpage.locator("#hero-stats").inner_text())
             complete_test(fpage, "aaaaaaaaaa")
             fpage.wait_for_function("!document.querySelector('#result-view').hidden", timeout=8000)
-            fpage.wait_for_function("document.querySelector('#share-note').textContent.includes('기본 통계')", timeout=8000)
+            fpage.wait_for_function("document.querySelector('#share-note').textContent.includes('기본 통계로 보여드렸어요')", timeout=8000)
             check("장애 시 결과 표시", fpage.locator("#result-name").inner_text(), "갓생 안전빵 전략가")
             check_true("장애 안내 문구", "기본 통계로 보여드렸어요" in fpage.locator("#share-note").inner_text(), fpage.locator("#share-note").inner_text())
             check("장애 시 기본 유형 비율", fpage.locator("#type-rank-pct").inner_text(), "17%")

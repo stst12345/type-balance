@@ -52,9 +52,10 @@ tests/                       # test_scoring.py · test_functions_js.py · test_a
 python3 tools/build_static.py      # 정적 산출물 재생성
 python3 local_server.py --port 8790 --fresh
 python3 tests/test_scoring.py      # 데이터·점수계산·통계 빌더 (309)
-python3 tests/test_functions_js.py # Functions/프론트 JS 패리티·정적 검사 (QuickJS, 158)
-python3 tests/test_api.py          # 로컬 API 왕복 (136)
+python3 tests/test_functions_js.py # Functions/프론트 JS 패리티·정적 검사 (QuickJS, 160)
+python3 tests/test_api.py          # 로컬 API 왕복 (137)
 LD_LIBRARY_PATH=/workspace/.libs/usr/lib/x86_64-linux-gnu python3 tests/test_ui.py   # Playwright UI (139)
+# 합계 745건 PASS
 ```
 
 ## 배포 (표준 파이프라인)
